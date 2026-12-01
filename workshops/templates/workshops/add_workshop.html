@@ -1,0 +1,18 @@
+
+{% extends 'workshops/base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Add New Workshop</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save Workshop</button>
+    </form>
+
+    <a href="{% url 'workshop_list' %}">View Workshops</a>
+</div>
+{% endblock %}

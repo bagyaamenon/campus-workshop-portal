@@ -1,0 +1,29 @@
+
+{% extends 'workshops/base.html' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<div class="card" style="text-align:center;">
+
+    <h2>My Profile</h2>
+
+    {% if profile.image %}
+        <img src="{{ profile.image.url }}"
+             width="150"
+             height="150"
+             style="border-radius:50%; object-fit:cover;">
+    {% endif %}
+
+    <br><br>
+
+    <p><strong>Username:</strong> {{ user.username }}</p>
+
+    <p><strong>Email:</strong> {{ user.email }}</p>
+
+    <p>Welcome to the Workshop Portal!</p>
+
+</div>
+
+{% endblock %}

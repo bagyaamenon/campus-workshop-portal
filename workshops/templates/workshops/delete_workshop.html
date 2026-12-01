@@ -1,0 +1,28 @@
+
+{% extends 'workshops/base.html' %}
+
+{% block title %}Delete Workshop{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Delete Workshop</h2>
+
+    <p>Are you sure you want to delete
+        <strong>{{ workshop.title }}</strong>?
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit" class="btn">
+            Yes, Delete
+        </button>
+
+        <a href="{% url 'workshop_list' %}" class="btn">
+            Cancel
+        </a>
+    </form>
+</div>
+
+{% endblock %}

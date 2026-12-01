@@ -1,0 +1,25 @@
+{% extends 'workshops/base.html' %}
+
+{% block title %}Signup{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Create Your Account</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button class="btn" type="submit">
+            Register
+        </button>
+    </form>
+
+    <p>Already registered?
+        <a href="{% url 'login' %}">Login here</a>
+    </p>
+</div>
+
+{% endblock %}

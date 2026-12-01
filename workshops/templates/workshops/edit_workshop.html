@@ -1,0 +1,22 @@
+
+{% extends 'workshops/base.html' %}
+
+{% block title %}Edit Workshop{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Edit Workshop</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Update Workshop
+        </button>
+    </form>
+</div>
+
+{% endblock %}

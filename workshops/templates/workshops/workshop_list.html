@@ -1,0 +1,240 @@
+
+{% extends 'workshops/base.html' %}
+
+{% block content %}
+
+<style>
+    .workshop-container {
+        max-width: 1100px;
+        margin: 35px auto;
+        padding: 20px;
+    }
+
+    .page-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .page-heading h2 {
+        color: #243447;
+        margin: 0;
+        font-size: 28px;
+    }
+
+    .add-btn {
+        background: #2563eb;
+        color: white;
+        padding: 11px 18px;
+        text-decoration: none;
+        border-radius: 7px;
+        font-weight: bold;
+    }
+
+    .add-btn:hover {
+        background: #1d4ed8;
+        color: white;
+    }
+
+    .workshop-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    }
+
+    .workshop-card h3 {
+        color: #1d4ed8;
+        margin-top: 0;
+        margin-bottom: 18px;
+        font-size: 22px;
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 25px;
+    }
+
+    .detail {
+        color: #475569;
+        line-height: 1.6;
+    }
+
+    .detail strong {
+        color: #1e293b;
+    }
+
+    .description {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid #e2e8f0;
+        color: #475569;
+        line-height: 1.6;
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .edit-btn, .delete-btn {
+        padding: 9px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .edit-btn {
+        background: #e0f2fe;
+        color: #0369a1;
+    }
+
+    .delete-btn {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 18px;
+        margin: 30px 0;
+    }
+
+    .pagination a {
+        background: #2563eb;
+        color: white;
+        padding: 9px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+
+    .pagination span {
+        color: #334155;
+        font-weight: bold;
+    }
+
+    .empty-message {
+        background: white;
+        padding: 30px;
+        text-align: center;
+        border-radius: 10px;
+        color: #64748b;
+    }
+
+    @media (max-width: 650px) {
+        .details-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="workshop-container">
+
+    <div class="page-heading">
+        <h2>Available Workshops</h2>
+        <a href="{% url 'add_workshop' %}" class="add-btn">
+            + Add Workshop
+        </a>
+    </div>
+
+    {% for workshop in page_obj %}
+
+        <div class="workshop-card">
+
+            <h3>{{ workshop.title }}</h3>
+
+            <div class="details-grid">
+
+                <div class="detail">
+                    <strong>Speaker:</strong>
+                    {{ workshop.speaker_name }}
+                </div>
+
+                <div class="detail">
+                    <strong>Date:</strong>
+                    {{ workshop.session_date }}
+                </div>
+
+                <div class="detail">
+                    <strong>Start Time:</strong>
+                    {{ workshop.start_time }}
+                </div>
+
+                <div class="detail">
+                    <strong>End Time:</strong>
+                    {{ workshop.end_time }}
+                </div>
+
+                <div class="detail">
+                    <strong>Venue:</strong>
+                    {{ workshop.venue }}
+                </div>
+
+                <div class="detail">
+                    <strong>Seat Limit:</strong>
+                    {{ workshop.seat_limit }}
+                </div>
+
+            </div>
+
+            <div class="description">
+                <strong>Description:</strong><br>
+                {{ workshop.description }}
+            </div>
+
+            {% if user == workshop.created_by %}
+                <div class="actions">
+                    <a href="{% url 'edit_workshop' workshop.pk %}"
+                       class="edit-btn">Edit</a>
+
+                    <a href="{% url 'delete_workshop' workshop.pk %}"
+                       class="delete-btn">Delete</a>
+                </div>
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-message">
+            <h3>No Workshops Available</h3>
+            <p>Add your first workshop to get started.</p>
+        </div>
+
+    {% endfor %}
+
+    {% if page_obj.paginator.num_pages > 1 %}
+        <div class="pagination">
+
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">
+                    Previous
+                </a>
+            {% endif %}
+
+            <span>
+                Page {{ page_obj.number }}
+                of {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">
+                    Next
+                </a>
+            {% endif %}
+
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
